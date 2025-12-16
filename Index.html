@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS-Only Theme Switcher (Self-Contained)</title>
+    
+    <style>
+        /* ==================================== */
+        /* 1. CSS CUSTOM PROPERTIES (VARIABLES) */
+        /* ==================================== */
+
+        /* --- Default Theme: Minimalist White (Scoped to :root) --- */
+        :root {
+            --bg-color: #ffffff;             /* White background */
+            --text-color: #333333;           /* Dark gray text */
+            --accent-color: #833939;         /* Blue accent */
+            --header-font: 'Arial', sans-serif;
+            --body-font: 'Helvetica', sans-serif;
+            --shadow-style: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+            --border-style: 1px solid #e0e0e0;
+        }
+
+        /* --- Dark Theme Override (Scoped to .theme-dark) --- */
+        .theme-dark {
+            --bg-color: #121212;             /* Very dark gray background */
+            --text-color: #e0e0e0;           /* Light gray text */
+            --accent-color: #00ffff;         /* Neon Cyan accent */
+            --shadow-style: 0 0 10px rgba(0, 255, 255, 0.5); /* Glowing shadow */
+            --border-style: 1px solid #00ffff; /* Neon border */
+        }
+
+        /* ==================================== */
+        /* 2. BASE STYLING (Uses ONLY Variables) */
+        /* ==================================== */
+
+        body {
+            /* These styles dynamically change based on the body class */
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--body-font);
+            transition: background-color 0.5s, color 0.5s; /* Smooth transition */
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        header, section, footer {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            border: var(--border-style);
+            box-shadow: var(--shadow-style);
+        }
+
+        h1, h2 {
+            font-family: var(--header-font);
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+
+        .tagline {
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .skill-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-list li {
+            /* Reversing colors for visual contrast against the background */
+            background-color: var(--accent-color);
+            color: var(--bg-color); 
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="theme-light">
+    
+    <header>
+        <h1>Saanika</h1>
+        <p class="tagline">Creative Coder & Designer</p>
+    </header>
+
+    <main>
+        <section class="bio">
+            <h2>About Me</h2>
+            <p>I specialize  maintainable web interfaces using modern HTML and CSS techniques. This page demonstrates my skill in CSS architecture using custom properties for theme switching.</p>
+        </section>
+
+        <section class="skills">
+            <h2>Core Skills</h2>
+            <ul class="skill-list">
+                <li>HTML5 Semantics</li>
+                <li>CSS Grid & Flexbox</li>
+                <li>Java</li>
+                <li>Responsive Design</li>
+            </ul>
+        </section>
+
+        <section class="contact">
+            <h2>Contact</h2>
+            <p>Email: <a href="mailto:example@portfolio.com">example@portfolio.com</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 CSS-Only Portfolio Project</p>
+        <p>*(To switch the theme, edit the 'class' attribute on the &lt;body&gt; tag in the HTML source code and refresh.)*</p>
+    </footer>
+</body>
+</html>
